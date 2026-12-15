@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-900
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.venueadminops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-900")
+  (:iri-base "https://itonami.cloud/ns/venue-admin-ops#")
+
+  (class :venue-admin-ops/Venue
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/venueName :venue-admin-ops/capacity :venue-admin-ops/isRehearsalSpace :venue-admin-ops/lastInspectedAt])
+    (:invariant "Every venue must have a designated capacity and inspection timestamp; bookings cannot exceed venue capacity.")
+    (:meaning "governor"))
+
+  (class :venue-admin-ops/Booking
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/bookingCode :venue-admin-ops/startTime :venue-admin-ops/endTime :venue-admin-ops/status])
+    (:invariant "Booking status transitions are strictly pending → confirmed → completed or pending → cancelled; no backward transitions are permitted.")
+    (:meaning "state-machine"))
+
+  (class :venue-admin-ops/PerformerSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/performerName :venue-admin-ops/callTime :venue-admin-ops/rehearsalRoom :venue-admin-ops/isConfirmed])
+    (:invariant "A performer schedule must have a call time prior to the associated booking start time; confirmation is required at least 24 hours before cal")
+    (:meaning "advisor"))
+
+  (class :venue-admin-ops/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/orderCode :venue-admin-ops/category :venue-admin-ops/quantity :venue-admin-ops/unitCost])
+    (:invariant "Safety flags with severity 'critical' must be escalated to the designated safety authority; the actor must not override mandatory reporting")
+    (:meaning "governor"))
+
+  (class :venue-admin-ops/BoxOfficeLog
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/shiftDate :venue-admin-ops/ticketsIssued :venue-admin-ops/ticketsRefunded :venue-admin-ops/isReconciled])
+    (:invariant "Supply orders must fall within approved non-creative consumables categories; artistic or creative procurement is out of scope.")
+    (:meaning "advisor"))
+
+  (class :venue-admin-ops/SafetyFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:venue-admin-ops/DomainGovernedArtifact])
+    (:primary-key :venue-admin-ops/entityId)
+    (:required [:venue-admin-ops/entityId :venue-admin-ops/flagType :venue-admin-ops/severity :venue-admin-ops/raisedAt :venue-admin-ops/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Facility or crowd-safety concern flag raised by venue operations staff."))
+
+  (relation :venue-admin-ops/venueBookings
+    (:from :venue-admin-ops/Venue)
+    (:to :venue-admin-ops/Booking)
+    (:foreign-key :venue-admin-ops/entityId))
+
+  (relation :venue-admin-ops/bookingPerformerSchedules
+    (:from :venue-admin-ops/Booking)
+    (:to :venue-admin-ops/PerformerSchedule)
+    (:foreign-key :venue-admin-ops/entityId))
+
+  (relation :venue-admin-ops/venueSupplyOrders
+    (:from :venue-admin-ops/Venue)
+    (:to :venue-admin-ops/SupplyOrder)
+    (:foreign-key :venue-admin-ops/entityId))
+
+  (relation :venue-admin-ops/venueSafetyFlags
+    (:from :venue-admin-ops/Venue)
+    (:to :venue-admin-ops/SafetyFlag)
+    (:foreign-key :venue-admin-ops/entityId))
+
+  (relation :venue-admin-ops/bookingBoxOfficeLogs
+    (:from :venue-admin-ops/Booking)
+    (:to :venue-admin-ops/BoxOfficeLog)
+    (:foreign-key :venue-admin-ops/entityId))
+
+  (action :venue-admin-ops/create-venue-booking
+    (:target :venue-admin-ops/Booking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new booking record for a venue or rehearsal space with specified time window and status."))
+
+  (action :venue-admin-ops/confirm-performer-schedule
+    (:target :venue-admin-ops/PerformerSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a performer schedule record as confirmed, recording the performer's attendance acceptance."))
+
+  (action :venue-admin-ops/raise-safety-flag
+    (:target :venue-admin-ops/SafetyFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new facility or crowd-safety concern flag with specified type and severity for escalation."))
+
+  (action :venue-admin-ops/reconcile-box-office-shift
+    (:target :venue-admin-ops/BoxOfficeLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a box-office shift log as financially reconciled after end-of-shift tallying."))
+
+  (action :venue-admin-ops/place-supply-order
+    (:target :venue-admin-ops/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new non-creative consumables supply order with category, quantity, and cost details."))
+
+)

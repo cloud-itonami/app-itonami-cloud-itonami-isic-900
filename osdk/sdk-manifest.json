@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-900-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic900",
+  "ontologySha256": "999d32ab29bfe7af6b74fd9753b3b1cf89513310e30886c45b6cacf3ef57fef4",
+  "ontologyMetadataSha256": "49da79893378b20a83d29f601301e21497ecb3f4bb82ce1cb67e4608c066948e",
+  "sdkTreeSha256": "85bdcd0436b9f2fb1773baa95cd7ba3bd45f49f3d7765fa39b46416371371e5a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e2af29fd09f1725f1834b7a24632d528e9c1f7d12efc7e10d3a56ac3bd5dac36"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cc14ef459a2c4fe60f312442f9d9388ca9869eb7a72633ef83ec978570e62024"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "519baee5a4a3c7dd3a0da544efb53aac2bb1d5a4f59861582a4336eb715ecbf4"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmPerformerSchedule.ts",
+      "sha256": "8a871acda9c13f7d45c87768bd88d132206fe7687d2d5337dd50e4fd53d9a56f"
+    },
+    {
+      "path": "sdk/ontology/actions/createVenueBooking.ts",
+      "sha256": "048f7d3bbe27a861200b6f3052c3229cd06935493a8ea008448855690062acb6"
+    },
+    {
+      "path": "sdk/ontology/actions/placeSupplyOrder.ts",
+      "sha256": "8baf61751d212a475ce7170b2d920e6e26fe5d06058ca29683d50f7a80fa0cab"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseSafetyFlag.ts",
+      "sha256": "9ea6ec90a7cdabb6f0d226e57ee066333033960d0f6e2cbc19e65ef83ce5b7e7"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileBoxOfficeShift.ts",
+      "sha256": "285d140387e7231601d6fed11b2bdd34a1f556f64d12840751a4834474f5e48d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c614034b19decfd021aac6aee0429fb80e50854e4fde057d9b02b14c8058182c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b299a2b24831ec982c44e8fe9d78b90fa5999fd7a02532e4ccc345eee7240e88"
+    },
+    {
+      "path": "sdk/ontology/objects/Booking.ts",
+      "sha256": "a89af944b6b5bd3644bdb7c96b9e60408db07315aa809f1e79f8f8265f4e22e3"
+    },
+    {
+      "path": "sdk/ontology/objects/BoxOfficeLog.ts",
+      "sha256": "a9e75099c6c51352cfe1d96603b56a3f55e22e1b7dce0ac162e3ca871578eac0"
+    },
+    {
+      "path": "sdk/ontology/objects/PerformerSchedule.ts",
+      "sha256": "02919a7440eca8fe9f521ea08ac43b8f1b2a6164a9ece92da40b44e66c783676"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyFlag.ts",
+      "sha256": "a3a8c0b303b8c3c28198311f00666abba57ab95a5331873e5e6d9e60cc193319"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "12b6ccd309f2e203c2b2a8e968a881d8adeb6d60ae9873761709591b41551d08"
+    },
+    {
+      "path": "sdk/ontology/objects/Venue.ts",
+      "sha256": "7a636862f7c711ca283fd445918506b5829cfaa4d13b95ab384f1f30be5eb863"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
