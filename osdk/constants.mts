@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-900" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-900-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.venueadminops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic900" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic900" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Performing Arts Venue Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for coordinating back-office administrative operations of performing-arts venues and production companies, covering booking, performer logistics, supply coordination, box-office operations, a" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/venue-admin-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-900 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-900: cloud-itonami-isic-900: Creative Arts & Entertainment Venue Operations Coordination" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic900ToRepositoryAnchor",
+    "fromObject": "Isic900SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic900ToCanonicalParent",
+    "fromObject": "Isic900SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-900-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "Venue": "entityId",
-  "Booking": "entityId",
-  "PerformerSchedule": "entityId",
-  "SupplyOrder": "entityId",
-  "BoxOfficeLog": "entityId",
-  "SafetyFlag": "entityId"
+  "Isic900SchemeEntry": "schemeEntryId",
+  "Isic900ConceptNode": "conceptNodeId",
+  "Isic900CrosswalkEdge": "crosswalkEdgeId",
+  "Isic900Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "create-venue-booking": {
-    "objectType": "Booking",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic900SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "confirm-performer-schedule": {
-    "objectType": "PerformerSchedule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic900ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "raise-safety-flag": {
-    "objectType": "SafetyFlag",
-    "primaryKey": "entityId"
-  },
-  "reconcile-box-office-shift": {
-    "objectType": "BoxOfficeLog",
-    "primaryKey": "entityId"
-  },
-  "place-supply-order": {
-    "objectType": "SupplyOrder",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic900CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
